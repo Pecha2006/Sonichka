@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Для Соні</title>
+<meta name="description" content="Просто маленьке нагадування 💌">
+<meta property="og:title" content="Соня, це тобі 💌">
+<meta property="og:description" content="Просто маленьке нагадування">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pecha2006.github.io/Sonichka/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0614">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff4f8b' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, a quiet note for one person
+   IDEA a night sky where the stars gather into a beating heart that says it for him
+   PICTURE a glowing particle heart, Сonya's name above, "Я тебе люблю" across it
+   COLOUR night berry ground, rose #ff4f8b light, soft pink and white sparks; one fixed palette
+   TYPE Playfair Display italic for the words, Caveat for her name, Nunito for the typed lines
+   LAYOUT one full screen: name, heart with words, typed line below; same on a phone */
+:root{color-scheme:dark;--rose:#ff4f8b;--pink:#ffb3cb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#14050f}
+body{background:radial-gradient(90% 70% at 50% 45%,#3f102e 0%,#21081a 55%,#12040d 100%);color:#fff3f7;font:16px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#sky{z-index:0}
+#hc{z-index:1}
+#fx{z-index:3;pointer-events:none}
+.t{position:fixed;left:0;right:0;z-index:2;margin:0;padding:0 18px;text-align:center;pointer-events:none}
+.to{font:600 36px/1 Caveat,cursive;color:var(--pink);opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s;text-shadow:0 0 16px rgba(255,79,139,.6)}
+.to.on{opacity:1;transform:none}
+.ily{font:italic 700 36px/1.05 "Playfair Display",Georgia,serif;color:#fff6f9;letter-spacing:-.01em;white-space:nowrap;transform:translateY(-50%)}
+.ily span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px) scale(.8);text-shadow:0 2px 6px rgba(40,0,20,.75),0 0 18px rgba(255,79,139,.95),0 0 44px rgba(255,79,139,.6)}
+.ily.on span{animation:letter 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 90ms)}
+@keyframes letter{to{opacity:1;filter:blur(0);transform:none}}
+.line{font:600 19px/1.45 Nunito,system-ui,sans-serif;color:#ffdbe7;min-height:2.9em;text-wrap:balance}
+.caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.2em;background:var(--pink);animation:blink 1s steps(1) infinite}
+.caret[hidden]{display:none}
+@keyframes blink{50%{opacity:0}}
+.tap{top:auto;bottom:max(22px,env(safe-area-inset-bottom));font:600 14px/1.3 Nunito,system-ui,sans-serif;color:rgba(255,214,228,.72);opacity:0;transition:opacity 1.4s}
+.tap.on{opacity:1}
+.word{position:fixed;z-index:3;pointer-events:none;white-space:nowrap;font:italic 700 24px/1 "Playfair Display",Georgia,serif;color:#fff;text-shadow:0 0 14px #ff4f8b,0 0 30px rgba(255,79,139,.6);animation:up 1.9s ease-out forwards}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-320%) scale(1.05)}}
+
+.gate{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;transition:opacity 1s,visibility 0s 1s}
+.gate.off{opacity:0;visibility:hidden}
+.gate svg{width:86px;filter:drop-shadow(0 0 22px rgba(255,79,139,.85));animation:beat 1.15s ease-in-out infinite}
+.gate h1{margin:6px 0 0;font:italic 700 clamp(34px,9vw,50px)/1.1 "Playfair Display",Georgia,serif;color:#fff4f8;text-wrap:balance}
+.gate p{margin:0;font:600 25px/1.2 Caveat,cursive;color:var(--pink)}
+.btn{margin-top:14px;min-height:54px;padding:12px 40px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff75a4,#df2f6c);color:#fff;font:700 18px/1 Nunito,system-ui,sans-serif;cursor:pointer;animation:ring 2s ease-out infinite}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,79,139,.6)}70%,100%{box-shadow:0 0 0 20px rgba(255,79,139,0)}}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+
+@media (prefers-reduced-motion:reduce){
+.gate svg,.btn,.caret{animation:none}
+.ily span{opacity:1;filter:none;transform:none}
+.ily.on span{animation:none}
+.to,.tap{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="hc" aria-hidden="true"></canvas>
+
+<p class="t to" id="to">Соню,</p>
+<h2 class="t ily" id="ily" aria-label="Я тебе люблю"></h2>
+<p class="t line" aria-live="polite"><span id="typed"></span><i class="caret" id="caret" hidden></i></p>
+<p class="t tap" id="tap">торкнись екрана 💗</p>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="gate" id="gate">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8db6"/><stop offset="1" stop-color="#e02a68"/></linearGradient></defs><path fill="url(#g)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  <h1>Соня, це тобі 💌</h1>
+  <p>просто маленьке нагадування</p>
+  <button class="btn" id="open">Відкрити</button>
+</div>
+
+<script>
+{
+const HP='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+const TITLE='Я тебе люблю';
+const LINES=[
+  'Просто нагадую: ти в мене найкраща',
+  'Ти моє сонечко, Соню ☀️',
+  'Я думаю про тебе частіше, ніж ти думаєш',
+  'Навіть коли я далеко, я поруч',
+  'Усміхнись, тобі так личить',
+  'Люблю тебе сьогодні. І завтра теж.'
+];
+const WORDS=['люблю','кохаю','моя Соня','сонечко','цілую','обіймаю','найкраща','💗'];
+const COLS=['#ff4f8b','#ff7aa8','#ffb3cb','#ff2e6e','#ffe1ec'];
+
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const sky=$('sky'),sc=sky.getContext('2d'),hc=$('hc'),hx=hc.getContext('2d'),fx=$('fx'),fc=fx.getContext('2d');
+const to=$('to'),ily=$('ily'),typed=$('typed'),caret=$('caret'),tap=$('tap'),gate=$('gate');
+const HEART=new Path2D(HP);
+
+// heart curve, centred on its own box: x in [-16,16], y in [-14.5,14.5]
+const HX=t=>16*Math.sin(t)**3;
+const HY=t=>-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))-2.5;
+
+// sample the outline by length, so the notch and the tip are not overcrowded
+const CURVE=(()=>{const pts=[],acc=[];let L=0,px=HX(0),py=HY(0);for(let i=0;i<=2400;i++){const t=i/2400*Math.PI*2,x=HX(t),y=HY(t);L+=Math.hypot(x-px,y-py);acc.push(L);pts.push([x,y]);px=x;py=y}return{pts,acc,L}})();
+function onCurve(){const r=Math.random()*CURVE.L;let lo=0,hi=CURVE.acc.length-1;while(lo<hi){const m=(lo+hi)>>1;if(CURVE.acc[m]<r)lo=m+1;else hi=m}return CURVE.pts[lo]}
+
+ily.innerHTML=[...TITLE].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
+
+let W=0,H=0,S=10,CX=0,CY=0,ST=[],P=[],HALO=[],F=[],shoot=null,nextShoot=4,started=false,t0=0,boost=0;
+
+function layout(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  for(const [c,x] of [[sky,sc],[hc,hx],[fx,fc]]){c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0)}
+  S=Math.min(W*.84/32,H*.44/29);CX=W/2;CY=H*.47;
+  to.style.top=(CY-14.5*S-58)+'px';
+  ily.style.top=(CY-3.2*S)+'px';
+  ily.style.fontSize=Math.max(20,Math.min(54,S*3.25))+'px';
+  document.querySelector('.line').style.top=(CY+14.5*S+26)+'px';
+  ST=Array.from({length:Math.round(W*H/4800)},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.6),p:rnd(0,6.3),v:rnd(.5,1.8)}));
+}
+
+function build(){
+  const n=Math.round(Math.min(2600,Math.max(1400,W*H/320)));
+  P=[];
+  for(let i=0;i<n;i++){
+    const [cx,cy]=onCurve(),edge=Math.random()<.45;
+    const k=edge?rnd(.97,1.03):1-Math.pow(Math.random(),2.2)*.82,j=(1-k)*1.6;
+    P.push({bx:cx*k+rnd(-j,j),by:cy*k+rnd(-j,j),k,sx:rnd(-W*.1,W*1.1),sy:rnd(-H*.1,H*1.1),d:rnd(0,.8),s:edge?rnd(1.3,2.5):rnd(.8,1.8),a:edge?rnd(.7,1):rnd(.25,.75),c:COLS[i%COLS.length]});
+  }
+  P.sort((a,b)=>a.c<b.c?-1:1);
+  HALO=Array.from({length:Math.round(n*.16)},()=>halo(true));
+}
+function halo(any){return{b:onCurve(),k:any?rnd(1,1.4):1,v:rnd(.002,.006),s:rnd(.8,1.8),c:COLS[Math.random()*COLS.length|0]}}
+
+// two-bump heartbeat, about 52 beats a minute
+function pulse(s){const p=(s%1.15)/1.15;if(p<.14)return Math.sin(p/.14*Math.PI);if(p>.2&&p<.36)return .55*Math.sin((p-.2)/.16*Math.PI);return 0}
+
+function drawSky(s){
+  sc.clearRect(0,0,W,H);sc.fillStyle='#ffeaf2';
+  for(const st of ST){sc.globalAlpha=reduce?.6:.2+.65*(.5+.5*Math.sin(st.p+s*st.v));sc.beginPath();sc.arc(st.x,st.y,st.r,0,6.283);sc.fill()}
+  sc.globalAlpha=1;
+  if(reduce)return;
+  if(!shoot&&s>nextShoot){shoot={x:rnd(W*.3,W*1.05),y:rnd(-20,H*.3),vx:-rnd(8,12),vy:rnd(3,5),l:0};nextShoot=s+rnd(5,10)}
+  if(shoot){
+    const o=shoot;o.x+=o.vx;o.y+=o.vy;o.l++;
+    const g=sc.createLinearGradient(o.x,o.y,o.x-o.vx*12,o.y-o.vy*12);
+    g.addColorStop(0,'rgba(255,240,246,.95)');g.addColorStop(1,'rgba(255,180,210,0)');
+    sc.strokeStyle=g;sc.lineWidth=2;sc.lineCap='round';sc.beginPath();sc.moveTo(o.x,o.y);sc.lineTo(o.x-o.vx*12,o.y-o.vy*12);sc.stroke();
+    if(o.l>70)shoot=null;
+  }
+}
+
+function drawHeart(s){
+  const pz=reduce?0:pulse(s)+boost;boost*=.93;
+  hx.globalCompositeOperation='destination-out';
+  hx.fillStyle=`rgba(0,0,0,${s<2.8?.3:.62})`;hx.fillRect(0,0,W,H);
+  hx.globalCompositeOperation='lighter';
+  let col='';
+  for(const p of P){
+    const pr=reduce?1:Math.min(1,Math.max(0,(s-p.d)/1.8)),e=1-(1-pr)**3;
+    const g=S*(1+pz*.085*(.55+.45*p.k));
+    let x=CX+p.bx*g,y=CY+p.by*g;
+    if(pr<1){x=p.sx+(x-p.sx)*e;y=p.sy+(y-p.sy)*e}
+    else if(!reduce){x+=rnd(-.7,.7);y+=rnd(-.7,.7)}
+    if(p.c!==col){col=p.c;hx.fillStyle=col}
+    hx.globalAlpha=p.a*(.2+.8*e);
+    hx.fillRect(x,y,p.s,p.s);
+  }
+  if(s>2||reduce){
+    const fade=reduce?1:Math.min(1,(s-2)/1.2);
+    for(const h of HALO){
+      if(!reduce){h.k+=h.v;if(h.k>1.4)Object.assign(h,halo(false))}
+      const g=S*h.k*(1+pz*.05);
+      hx.fillStyle=h.c;hx.globalAlpha=fade*.55*(1-(h.k-1)/.4);
+      hx.fillRect(CX+h.b[0]*g,CY+h.b[1]*g,h.s,h.s);
+    }
+  }
+  hx.globalAlpha=1;
+  ily.style.transform=`translateY(-50%) scale(${(1+pz*.035).toFixed(4)})`;
+}
+
+function drawFx(){
+  fc.clearRect(0,0,W,H);
+  if(!F.length)return;
+  fc.shadowColor='rgba(255,79,139,.9)';fc.shadowBlur=12;
+  for(const f of F){
+    f.l++;f.vy+=.13;f.vx*=.98;f.x+=f.vx;f.y+=f.vy;f.r+=f.vr;
+    fc.save();fc.translate(f.x,f.y);fc.rotate(f.r);fc.scale(f.s,f.s);fc.translate(-12,-12);
+    fc.globalAlpha=Math.max(0,1-f.l/75);fc.fillStyle=f.c;fc.fill(HEART);fc.restore();
+  }
+  fc.shadowBlur=0;fc.globalAlpha=1;
+  F=F.filter(f=>f.l<75);
+}
+
+function loop(now){
+  const s=now/1000;
+  drawSky(s);
+  if(started){drawHeart((now-t0)/1000);drawFx()}
+  requestAnimationFrame(loop);
+}
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function typeLoop(){
+  caret.hidden=reduce;
+  for(let n=0;;n++){
+    const s=[...LINES[n%LINES.length]];
+    if(reduce){typed.textContent=s.join('');await sleep(4000);continue}
+    for(let i=1;i<=s.length;i++){typed.textContent=s.slice(0,i).join('');await sleep(50+Math.random()*45)}
+    await sleep(2800);
+    for(let i=s.length-1;i>=0;i--){typed.textContent=s.slice(0,i).join('');await sleep(20)}
+    await sleep(400);
+  }
+}
+
+function start(){
+  if(started)return;
+  started=true;t0=performance.now();gate.classList.add('off');
+  setTimeout(()=>to.classList.add('on'),reduce?0:1500);
+  setTimeout(()=>ily.classList.add('on'),reduce?0:2200);
+  setTimeout(typeLoop,reduce?0:3800);
+  setTimeout(()=>tap.classList.add('on'),reduce?0:7000);
+}
+
+function love(x,y){
+  if(!reduce)for(let i=0;i<14;i++){const a=rnd(0,6.283),v=rnd(2,6.5);F.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.2,s:rnd(.45,.95),r:rnd(-.5,.5),vr:rnd(-.06,.06),l:0,c:COLS[i%COLS.length]})}
+  const w=document.createElement('span');w.className='word';w.textContent=WORDS[Math.random()*WORDS.length|0];
+  w.style.left=Math.min(W-60,Math.max(60,x))+'px';w.style.top=y+'px';
+  w.addEventListener('animationend',()=>w.remove());document.body.appendChild(w);
+  if(reduce)setTimeout(()=>w.remove(),1500);
+  boost=Math.min(1.3,boost+.7);
+}
+
+$('open').addEventListener('click',start);
+addEventListener('pointerdown',e=>{if(started&&gate.classList.contains('off'))love(e.clientX,e.clientY)});
+addEventListener('resize',layout);
+layout();build();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
